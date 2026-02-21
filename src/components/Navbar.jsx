@@ -42,7 +42,7 @@ function Navbar() {
             <Users size={20} />
             <span>Creators</span>
           </Link>
-          {isLogin && user?.role === 'artist' && (
+          {isLogin && (
             <Link to="/createplaylist" className="nav-link">
               <Plus size={20} />
               <span>Create</span>
@@ -125,7 +125,7 @@ function Navbar() {
               <Users size={20} />
               <span>Creators</span>
             </Link>
-            {isLogin && user?.role === 'artist' && (
+            {isLogin && (
               <Link to="/createplaylist" className="mobile-nav-link" onClick={() => setIsMenuOpen(false)}>
                 <Plus size={20} />
                 <span>Create</span>

@@ -18,11 +18,13 @@ function SongCreate() {
         const formData = new FormData(e.target);
 
         try {
+            const token = localStorage.getItem('token');
             const musicApi = await axios.post(`${BASE_URL}/api/music/upload`, formData, {
                 headers: {
-                    'Content-Type': 'multipart/form-data'
+                    'Content-Type': 'multipart/form-data',
+                    'Authorization': `Bearer ${token}`
                 },
-                withCredentials: true // Crucial for sending the authentication cookie
+                withCredentials: true
             });
 
             console.log(musicApi.data);
@@ -32,7 +34,7 @@ function SongCreate() {
             }, 2000);
         } catch (err) {
             console.error(err);
-            alert(err.response?.data?.message || "Upload failed. Make sure you are logged in as an Artist.");
+            alert(err.response?.data?.message || "Upload failed. Make sure you are logged in.");
         } finally {
             setLoading(false);
         }

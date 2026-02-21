@@ -51,10 +51,16 @@ function CreatePlaylist() {
         setMessage({ type: "", text: "" });
 
         try {
+            const token = localStorage.getItem('token');
             const response = await axios.post(`${BASE_URL}/api/music/create-album`, {
                 title: playlistTitle,
                 musics: selectedSongs
-            }, { withCredentials: true });
+            }, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                },
+                withCredentials: true
+            });
 
             setMessage({ type: "success", text: "Playlist created successfully!" });
             setPlaylistTitle("");
@@ -63,7 +69,7 @@ function CreatePlaylist() {
             console.error("Error creating playlist:", err);
             setMessage({
                 type: "error",
-                text: err.response?.data?.message || "Error creating playlist. Make sure you are logged in as an artist."
+                text: err.response?.data?.message || "Error creating playlist. Make sure you are logged in."
             });
         } finally {
             setIsSubmitting(false);
